@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <title>Trivia Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container" id="player-container">
+        <h1>Welcome</h1>
+        <p>Enter your name to play:</p>
+        <input type="text" id="player-name-input" placeholder="Player Name">
+        <button id="player-login-btn" class="btn">Play</button>
+    </div>
+    <div class="container" id="start-container">
+        <h1 id="main-title">Preguntados</h1>
+        <div id="loader" class="hidden"></div>
+        <div id="main-menu">
+            <button id="classic-mode-btn" class="btn">Classic Mode</button>
+            <button id="time-attack-mode-btn" class="btn">Time Attack</button>
+            <button id="marathon-mode-btn" class="btn">Marathon</button>
+            <button id="high-scores-btn" class="btn">High Scores</button>
+        </div>
+        <div id="category-selection">
+            <!-- Las categorías se generarán aquí con JS -->
+        </div>
+        <div id="difficulty-selection" class="hidden">
+            <!-- Las dificultades se generarán aquí con JS -->
+        </div>
+        <p id="score-display" class="hidden"></p> 
+    </div>
+
+    <div class="container hidden" id="high-scores-container">
+        <h1 id="high-scores-title">High Scores</h1>
+        <div id="filters-container">
+            <select id="mode-filter"></select>
+            <select id="difficulty-filter"></select>
+            <select id="category-filter"></select>
+            <button id="reset-filters-btn" class="btn">Clear Filters</button>
+        </div>
+        <ul id="high-scores-list"></ul>
+        <button id="back-to-menu-btn" class="btn">Main Menu</button>
+    </div>
+
+    <div id="game-container" class="container hidden">
+        <div id="game-stats-container">
+            <div id="main-timer-display" class="hidden">02:00</div>
+            <button id="mic-btn" class="btn lifeline hidden" title="Answer by Voice">🎤</button>
+            <div id="score-counter">Score: 0</div>
+        </div>
+        <div id="timer-container"><div id="timer-bar"></div></div>
+        <div id="question-container">
+            <div id="question">Aquí va la pregunta</div>
+            <div id="lifeline-container">
+                <button id="lifeline-5050" class="btn lifeline" title="50/50 (1 per game)">50/50</button>
+                <button id="lifeline-pista" class="btn lifeline" title="Hint (1 every 3 rounds)">?</button>
+                <button id="lifeline-espejo" class="btn lifeline" title="Correct Answer (1 per game)">🎯</button>
+                <button id="lifeline-rayos-x" class="btn lifeline" title="X-Ray (2 per game)">X</button>
+                <button id="lifeline-detector" class="btn lifeline" title="Lie Detector (3 per game)">🤥</button>
+                <button id="lifeline-ruleta" class="btn lifeline" title="Crazy Roulette (1 per game)">🎰</button>
+                <button id="lifeline-acumulativo" class="btn lifeline" title="Cumulative Lifeline">🌟</button>
+            </div>
+        </div>
+        <div id="answer-buttons" class="btn-grid"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
